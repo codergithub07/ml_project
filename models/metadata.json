@@ -1,0 +1,13 @@
+{
+    "model_name": "Support Vector Machine",
+    "best_params": {
+        "C": 0.1,
+        "kernel": "linear"
+    },
+    "metrics": {
+        "accuracy": 0.9824561403508771,
+        "precision": 0.9824561403508771,
+        "recall": 0.9824561403508771,
+        "f1_score": 0.9824561403508771
+    }
+}
