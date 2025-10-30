@@ -10,6 +10,7 @@ from sklearn.tree import DecisionTreeClassifier
 from sklearn.ensemble import RandomForestClassifier, GradientBoostingClassifier, AdaBoostClassifier
 from sklearn.svm import SVC
 from sklearn.neighbors import KNeighborsClassifier
+from sklearn.naive_bayes import GaussianNB
 from sklearn.metrics import accuracy_score, precision_score, recall_score, f1_score, classification_report
 import joblib
 import json
@@ -82,6 +83,12 @@ def get_models():
             'params': {
                 'n_estimators': [50, 100],
                 'learning_rate': [0.5, 1.0, 1.5]
+            }
+        },
+        'Naive Bayes': {
+            'model': GaussianNB(),
+            'params': {
+                'var_smoothing': [1e-9, 1e-8, 1e-7, 1e-6]
             }
         }
     }

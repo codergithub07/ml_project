@@ -4,12 +4,12 @@ A comprehensive Machine Learning project for breast cancer classification using 
 
 ## 📋 Project Overview
 
-This project implements and compares **7 classification algorithms** to predict whether a breast tumor is benign or malignant. The best performing model is saved and deployed via an attractive Streamlit web application.
+This project implements and compares **8 classification algorithms** to predict whether a breast tumor is benign or malignant. The best performing model is saved and deployed via an attractive Streamlit web application.
 
 ### ✨ Features
 
 - 📊 **Exploratory Data Analysis (EDA)** - Comprehensive data visualization and statistical analysis
-- 🤖 **Multiple ML Models** - Train and compare 7 different algorithms
+- 🤖 **Multiple ML Models** - Train and compare 8 different algorithms
 - 🎯 **Hyperparameter Tuning** - GridSearchCV for optimal model performance
 - 📈 **Performance Comparison** - Visual comparison of all models
 - 🎨 **Interactive UI** - Beautiful Streamlit interface with light theme
@@ -26,6 +26,7 @@ This project implements and compares **7 classification algorithms** to predict 
 5. **K-Nearest Neighbors (KNN)**
 6. **Gradient Boosting**
 7. **AdaBoost**
+8. **Naive Bayes**
 
 ## 📊 Dataset
 
@@ -56,10 +57,11 @@ python main.py
 ```
 
 This will:
-- Load and preprocess the dataset
-- Train all 7 models with hyperparameter tuning
+- Load the dataset
+- Preprocess and split data
+- Train 8 models with hyperparameter tuning
 - Compare performances
-- Save the best model to `models/` directory
+- Save the best model to `models/`
 
 ### 4. Run the Streamlit App
 
@@ -101,7 +103,7 @@ ml_project/
 
 ### 🤖 Train Models Section
 - Configure training parameters (test size, random state)
-- Train all 7 models with one click
+- Train all 8 models with one click
 - Real-time progress tracking
 - Performance comparison table and charts
 - Best model selection and saving

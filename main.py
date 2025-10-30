@@ -23,7 +23,7 @@ def main():
     print(f"   Test set: {X_test.shape[0]} samples")
     
     # Train models
-    print("\n🤖 Training 7 classification models with hyperparameter tuning...")
+    print("\n🤖 Training 8 classification models with hyperparameter tuning...")
     print("   This may take a few minutes...\n")
     results = train_and_evaluate_models(X_train, X_test, y_train, y_test)
     

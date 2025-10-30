@@ -117,7 +117,7 @@ if page == "🏠 Home":
         
         ✅ **Exploratory Data Analysis (EDA)**  
         ✅ **Model Development & Hyperparameter Tuning**  
-        ✅ **Performance Comparison of 7 Algorithms**  
+        ✅ **Performance Comparison of 8 Algorithms**  
         ✅ **Interactive Prediction Interface**
         
         ---
@@ -130,6 +130,7 @@ if page == "🏠 Home":
         5. K-Nearest Neighbors (KNN)
         6. Gradient Boosting
         7. AdaBoost
+        8. Naive Bayes
         """)
     
     with col2:
@@ -218,7 +219,7 @@ elif page == "📈 EDA":
 
 # Train Models Page
 elif page == "🤖 Train Models":
-    st.markdown("## 🎯 Model Training & Comparison")
+    st.markdown("## 🤖 Model Training & Comparison")
     
     if not st.session_state.data_loaded:
         st.warning("⚠️ Please load the dataset from the Home page first!")
@@ -233,7 +234,7 @@ elif page == "🤖 Train Models":
             random_state = st.number_input("Random State", 1, 100, 42)
         
         if st.button("🚀 Train All Models", use_container_width=True):
-            with st.spinner("🔄 Training 7 models with hyperparameter tuning..."):
+            with st.spinner("🔄 Training 8 models with hyperparameter tuning..."):
                 progress_bar = st.progress(0)
                 status_text = st.empty()
                 
@@ -295,28 +296,120 @@ elif page == "🤖 Train Models":
                 use_container_width=True
             )
             
-            # Visualize comparison
-            st.markdown("### 📈 Visual Comparison")
-            fig, ax = plt.subplots(figsize=(12, 6))
+            # Visualize comparison - Multiple Charts
+            st.markdown("### 📈 Visual Performance Analysis")
+            
+            # Chart 1: Accuracy Bar Chart with Values
+            st.markdown("#### 🎯 Accuracy Comparison")
+            fig1, ax1 = plt.subplots(figsize=(12, 6))
+            bars = ax1.barh(comparison_df['Model'], comparison_df['Accuracy'], color='#4ECDC4', alpha=0.8)
+            
+            # Add value labels on bars
+            for i, (bar, val) in enumerate(zip(bars, comparison_df['Accuracy'])):
+                ax1.text(val + 0.005, bar.get_y() + bar.get_height()/2, 
+                        f'{val:.4f}', va='center', fontweight='bold', fontsize=10)
+            
+            ax1.set_xlabel('Accuracy Score', fontsize=12, fontweight='bold')
+            ax1.set_ylabel('Models', fontsize=12, fontweight='bold')
+            ax1.set_title('Model Accuracy Comparison (Sorted by Performance)', fontsize=14, fontweight='bold')
+            ax1.set_xlim(0.85, 1.0)
+            ax1.grid(axis='x', alpha=0.3)
+            plt.tight_layout()
+            st.pyplot(fig1)
+            
+            # Chart 2: All Metrics Grouped Bar Chart
+            st.markdown("#### 📊 All Metrics Comparison")
+            fig2, ax2 = plt.subplots(figsize=(14, 7))
             x = np.arange(len(comparison_df))
             width = 0.2
             
-            ax.bar(x - 1.5*width, comparison_df['Accuracy'], width, label='Accuracy', color='#FF6B6B')
-            ax.bar(x - 0.5*width, comparison_df['Precision'], width, label='Precision', color='#4ECDC4')
-            ax.bar(x + 0.5*width, comparison_df['Recall'], width, label='Recall', color='#45B7D1')
-            ax.bar(x + 1.5*width, comparison_df['F1-Score'], width, label='F1-Score', color='#96CEB4')
+            bars1 = ax2.bar(x - 1.5*width, comparison_df['Accuracy'], width, label='Accuracy', color='#FF6B6B', alpha=0.8)
+            bars2 = ax2.bar(x - 0.5*width, comparison_df['Precision'], width, label='Precision', color='#4ECDC4', alpha=0.8)
+            bars3 = ax2.bar(x + 0.5*width, comparison_df['Recall'], width, label='Recall', color='#45B7D1', alpha=0.8)
+            bars4 = ax2.bar(x + 1.5*width, comparison_df['F1-Score'], width, label='F1-Score', color='#96CEB4', alpha=0.8)
             
-            ax.set_xlabel('Models', fontsize=12, fontweight='bold')
-            ax.set_ylabel('Score', fontsize=12, fontweight='bold')
-            ax.set_title('Model Performance Comparison', fontsize=14, fontweight='bold')
-            ax.set_xticks(x)
-            ax.set_xticklabels(comparison_df['Model'], rotation=45, ha='right')
-            ax.legend()
-            ax.grid(axis='y', alpha=0.3)
+            ax2.set_xlabel('Models', fontsize=12, fontweight='bold')
+            ax2.set_ylabel('Score', fontsize=12, fontweight='bold')
+            ax2.set_title('Comprehensive Model Performance Metrics', fontsize=14, fontweight='bold')
+            ax2.set_xticks(x)
+            ax2.set_xticklabels(comparison_df['Model'], rotation=45, ha='right')
+            ax2.legend(loc='lower right', fontsize=10)
+            ax2.set_ylim(0.85, 1.0)
+            ax2.grid(axis='y', alpha=0.3)
             plt.tight_layout()
-            st.pyplot(fig)
+            st.pyplot(fig2)
+            
+            # Chart 3: Radar Chart for Top 3 Models
+            st.markdown("#### 🎪 Top 3 Models - Radar Chart")
+            top3_models = comparison_df.head(3)
+            
+            categories = ['Accuracy', 'Precision', 'Recall', 'F1-Score']
+            fig3, ax3 = plt.subplots(figsize=(10, 10), subplot_kw=dict(projection='polar'))
+            
+            angles = np.linspace(0, 2 * np.pi, len(categories), endpoint=False).tolist()
+            angles += angles[:1]
+            
+            colors = ['#FF6B6B', '#4ECDC4', '#45B7D1']
+            
+            for idx, (_, row) in enumerate(top3_models.iterrows()):
+                values = [row['Accuracy'], row['Precision'], row['Recall'], row['F1-Score']]
+                values += values[:1]
+                ax3.plot(angles, values, 'o-', linewidth=2, label=row['Model'], color=colors[idx])
+                ax3.fill(angles, values, alpha=0.15, color=colors[idx])
+            
+            ax3.set_xticks(angles[:-1])
+            ax3.set_xticklabels(categories, fontsize=11, fontweight='bold')
+            ax3.set_ylim(0.85, 1.0)
+            ax3.set_title('Top 3 Models Performance Radar', fontsize=14, fontweight='bold', pad=20)
+            ax3.legend(loc='upper right', bbox_to_anchor=(1.3, 1.1))
+            ax3.grid(True, alpha=0.3)
+            plt.tight_layout()
+            st.pyplot(fig3)
+            
+            # Chart 4: Accuracy Distribution Pie Chart
+            st.markdown("#### 🥧 Accuracy Distribution")
+            col1, col2 = st.columns([1, 1])
+            
+            with col1:
+                fig4, ax4 = plt.subplots(figsize=(8, 8))
+                colors_pie = plt.cm.Set3(np.linspace(0, 1, len(comparison_df)))
+                wedges, texts, autotexts = ax4.pie(
+                    comparison_df['Accuracy'], 
+                    labels=comparison_df['Model'],
+                    autopct='%1.2f%%',
+                    colors=colors_pie,
+                    startangle=90,
+                    textprops={'fontsize': 9, 'fontweight': 'bold'}
+                )
+                ax4.set_title('Accuracy Distribution Among Models', fontsize=12, fontweight='bold')
+                plt.tight_layout()
+                st.pyplot(fig4)
+            
+            with col2:
+                # Chart 5: Model Ranking
+                st.markdown("##### 🏅 Model Rankings")
+                for idx, (_, row) in enumerate(comparison_df.iterrows(), 1):
+                    if idx == 1:
+                        st.markdown(f"**🥇 #{idx} {row['Model']}** - {row['Accuracy']:.4f}")
+                    elif idx == 2:
+                        st.markdown(f"**🥈 #{idx} {row['Model']}** - {row['Accuracy']:.4f}")
+                    elif idx == 3:
+                        st.markdown(f"**🥉 #{idx} {row['Model']}** - {row['Accuracy']:.4f}")
+                    else:
+                        st.markdown(f"**#{idx} {row['Model']}** - {row['Accuracy']:.4f}")
+                
+                st.markdown("---")
+                st.markdown("##### 📈 Performance Summary")
+                avg_accuracy = comparison_df['Accuracy'].mean()
+                max_accuracy = comparison_df['Accuracy'].max()
+                min_accuracy = comparison_df['Accuracy'].min()
+                st.write(f"**Average Accuracy:** {avg_accuracy:.4f}")
+                st.write(f"**Best Accuracy:** {max_accuracy:.4f}")
+                st.write(f"**Lowest Accuracy:** {min_accuracy:.4f}")
+                st.write(f"**Range:** {max_accuracy - min_accuracy:.4f}")
             
             # Best model details
+            st.markdown("---")
             st.markdown("### 🏆 Best Model Details")
             best_name = st.session_state.best_model_name
             best_info = results[best_name]
